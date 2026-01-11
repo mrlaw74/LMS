@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Flask/Waitress/Gunicorn
+logs/
+*.log
+
+# Database
+instance/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Configuration & Secrets
+.env
+.env.local
+.env.dev
+.env.prod
+
+# VS Code
+.vscode/
+.history/
+
+# ngrok
+ngrok.exe
+ngrok.log
+
+# OS files
+.DS_Store
+Thumbs.db

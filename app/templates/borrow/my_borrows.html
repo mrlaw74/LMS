@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}My Borrowed Books{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="h2">My Borrowed Books</h1>
+        <p class="text-muted">History of books you have borrowed from the library.</p>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if records %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Borrowed At</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>
+                            <strong>{{ record.book.title }}</strong><br>
+                            <small class="text-muted">{{ record.book.book_code }}</small>
+                        </td>
+                        <td>{{ record.borrowed_at.strftime('%m/%d/%Y %H:%M') }}</td>
+                        <td>
+                            <span
+                                class="{% if not record.returned_at and record.get_status() == 'OVERDUE' %}text-danger fw-bold{% endif %}">
+                                {{ record.due_date.strftime('%m/%d/%Y') }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ record.status_class() }}">
+                                {{ record.get_status() }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            {% if not record.returned_at %}
+                            <form method="POST" action="{{ url_for('borrow.return_book', borrow_id=record.id) }}"
+                                onsubmit="return confirm('Confirm book return?')">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Return Book</button>
+                            </form>
+                            {% else %}
+                            <span class="text-muted small">Returned on {{ record.returned_at.strftime('%m/%d/%Y')
+                                }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <p class="text-muted">You have no borrow records.</p>
+            <a href="{{ url_for('books.list_books') }}" class="btn btn-primary">Browse Books</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

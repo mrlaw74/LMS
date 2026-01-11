@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ 'Sửa' if account else 'Thêm mới' }} tài khoản</h1>
+    
+    <form action="{{ url_for('edit', account_id=account.id) if account else url_for('create') }}" method="post" class="account-form">
+        <div class="form-group">
+            <label for="username">Tên đăng nhập:</label>
+            <input type="text" id="username" name="username" value="{{ account.username if account else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="{{ account.email if account else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="role">Vai trò:</label>
+            <select id="role" name="role" required>
+                <option value="user" {% if account and account.role == 'user' %}selected{% endif %}>Người dùng</option>
+                <option value="admin" {% if account and account.role == 'admin' %}selected{% endif %}>Quản trị viên</option>
+                <option value="moderator" {% if account and account.role == 'moderator' %}selected{% endif %}>Điều hành viên</option>
+            </select>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{ 'Cập nhật' if account else 'Tạo' }}</button>
+            <a href="{{ url_for('index') }}" class="btn">Hủy</a>
+        </div>
+    </form>
+{% endblock %}

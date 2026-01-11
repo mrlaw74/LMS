@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{% if student %}Edit{% else %}Add{% endif %} Student - Library Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="h2">
+            {% if student %}Edit Student{% else %}Add New Student{% endif %}
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('students.list_students') }}">Students</a></li>
+                <li class="breadcrumb-item active">{% if student %}Edit{% else %}Add{% endif %}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST"
+                    action="{% if student %}{{ url_for('students.edit_student', id=student.id) }}{% else %}{{ url_for('students.add_student') }}{% endif %}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="student_id" class="form-label">Student ID <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="student_id" name="student_id"
+                                value="{{ student.student_id if student else '' }}" {% if student %}readonly{% else
+                                %}required{% endif %}>
+                            {% if student %}
+                            <small class="text-muted">Student ID cannot be changed</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="full_name" class="form-label">Full Name <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="full_name" name="full_name"
+                                value="{{ student.full_name if student else '' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date_of_birth" class="form-label">Date of Birth <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="date_of_birth" name="date_of_birth"
+                                value="{{ student.date_of_birth.strftime('%Y-%m-%d') if student else '' }}" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="class_name" class="form-label">Class/Department <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="class_name" name="class_name"
+                                value="{{ student.class_name if student else '' }}"
+                                placeholder="e.g., Computer Science, Engineering..." required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email"
+                                value="{{ student.email if student else '' }}" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Phone Number <span
+                                    class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="phone" name="phone"
+                                value="{{ student.phone if student else '' }}" placeholder="e.g., 0912345678" required>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('students.list_students') }}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            {% if student %}Update Student{% else %}Add Student{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if student %}
+        <div class="card shadow-sm mt-3">
+            <div class="card-body">
+                <h6 class="text-muted mb-2">Additional Information</h6>
+                <small class="text-muted">
+                    Created by: <strong>{{ student.creator.username }}</strong><br>
+                    Created at: {{ student.created_at.strftime('%m/%d/%Y %H:%M') }}<br>
+                    Last updated: {{ student.updated_at.strftime('%m/%d/%Y %H:%M') }}
+                </small>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Set max date for date of birth (today)
+    document.getElementById('date_of_birth').max = new Date().toISOString().split('T')[0];
+</script>
+{% endblock %}

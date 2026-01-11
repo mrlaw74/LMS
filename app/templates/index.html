@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Quản lý tài khoản</h1>
+    
+    <div class="actions">
+        <a href="{{ url_for('create') }}" class="btn btn-primary">Thêm tài khoản mới</a>
+    </div>
+    
+    <table class="account-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên đăng nhập</th>
+                <th>Email</th>
+                <th>Vai trò</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+                <tr>
+                    <td>{{ account.id }}</td>
+                    <td>{{ account.username }}</td>
+                    <td>{{ account.email }}</td>
+                    <td>{{ account.role }}</td>
+                    <td>
+                        <a href="{{ url_for('edit', account_id=account.id) }}" class="btn btn-small">Sửa</a>
+                        <form action="{{ url_for('delete', account_id=account.id) }}" method="post" class="delete-form">
+                            <button type="submit" class="btn btn-small btn-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="no-data">Chưa có tài khoản nào</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

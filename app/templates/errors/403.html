@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}403 - Forbidden{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="py-5">
+            <h1 class="display-1 mt-4 text-danger">403</h1>
+            <h2 class="mb-4">Access Denied</h2>
+            <p class="lead text-muted">Sorry, you do not have permission to access this page. Administrator privileges
+                are required.</p>
+            <div class="mt-4">
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary">
+                    Return to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
